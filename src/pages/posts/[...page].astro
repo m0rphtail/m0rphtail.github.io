@@ -23,7 +23,14 @@ const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
 ---
 
-<Layout title={`${t.pages.postsTitle} | ${config.site.title}`}>
+<Layout
+  title={`${t.pages.postsTitle} | ${config.site.title}`}
+  ogImage={
+    page.currentPage === 1
+      ? "/og/blogs.png"
+      : `/og/blogs-${page.currentPage}.png`
+  }
+>
   <Header />
 
   <Breadcrumb />

@@ -24,7 +24,7 @@ const { Content } = await render(entry);
 <Layout
   title={`${entry.data.title} | ${config.site.title}`}
   description={entry.data.description}
-  ogImage={entry.data.ogImage}
+  ogImage={entry.data.ogImage ?? `/og/${entry.id}.png`}
   canonicalURL={entry.data.canonicalURL}
 >
   <Header />
